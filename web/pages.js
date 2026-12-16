@@ -192,7 +192,7 @@ function loadOriginal(form,signal){
   const run=originalSlots[n].then(async()=>{
     for(let attempt=0;attempt<4;attempt++){
       signal.throwIfAborted();
-      const resp=await fetch("/api/page",{method:"POST",body:form});
+      const resp=await fetch("./api/page",{method:"POST",body:form});
       if(resp.status!==429||attempt===3)return resp;
       await new Promise(done=>setTimeout(done,250*(attempt+1)));
     }

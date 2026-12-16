@@ -140,7 +140,7 @@ async function readReport(file,host,title,pace=false){
   }
   try{
     const data=new FormData();if(file.publicSF)data.append("publicId","sf");else data.append("file",file);
-    const response=await fetch("/api/upload",{method:"POST",headers:{Accept:"application/x-ndjson"},body:data});
+    const response=await fetch("./api/upload",{method:"POST",headers:{Accept:"application/x-ndjson"},body:data});
     if(!response.ok)throw Error((await response.json().catch(()=>({}))).error||"上传失败，请重试。");
     const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
     let buffer="";
@@ -184,7 +184,7 @@ async function api(path, payload){
     options.headers={"Content-Type":"application/json"};
     options.body=JSON.stringify(payload);
   }
-  const r=await fetch("/api/"+path,options);
+  const r=await fetch("./api/"+path,options);
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw Object.assign(Error(data.error || "服务暂时不可用，请重试。"),{stopped:data.stopped});
   return data;
@@ -300,11 +300,11 @@ el("start").onclick=el("folio").onclick=()=>openCase(true);
 function page(ref,title,wholeOnly=false){
 
   const body=paper(title,"proof-paper",true);
-  const addr="/evidence/"+ref.doc+"/"+ref.page;
+  const addr="./evidence/"+ref.doc+"/"+ref.page;
   const hasClip=!wholeOnly&&(!(["fy24","fy25","sample","sample25"].includes(ref.doc))||({fy24:99,fy25:104,sample:69})[ref.doc]===ref.page);
   const {panes,nav}=chapters(body,hasClip?["相关内容","整页"]:["整页"],{name:"原文位置"});
   const pdf=node("a","PDF 原件 ↗","paperlink");
-  pdf.href="/documents/"+ref.doc+"#page="+ref.page+"&view=Fit";pdf.target="_blank";pdf.rel="noopener";
+  pdf.href="./documents/"+ref.doc+"#page="+ref.page+"&view=Fit";pdf.target="_blank";pdf.rel="noopener";
   body.insertBefore(pdf,nav);
   for(const [i,pane] of panes.entries()){
     const img=node("img",undefined,i||!hasClip?"fullpage":"proofthumb");

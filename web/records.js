@@ -40,7 +40,7 @@ async function openReport(id,dest,trigger,trace=false){
     if(id==="sf"){
       file={publicSF:true,name:config[4],type:"application/pdf"};
     }else{
-    const response=await fetch((["sf","catl"].includes(id)?"/reports/":"/documents/")+id);
+    const response=await fetch((["sf","catl"].includes(id)?"./reports/":"./documents/")+id);
     if(!response.ok)throw Error("原件暂时不可用，请稍后重试。");
     file=new File([await response.blob()],config[4],{type:"application/pdf"});
     }

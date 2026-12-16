@@ -163,7 +163,7 @@ const handSheet=(()=>{
       image.hidden=true;handle=true;
       try{
         const fd=new FormData();if(r.sourceFile.publicSF)fd.append("publicDigest",r.fingerprint);else fd.append("file",r.sourceFile);fd.append("page",String(i));
-        const res=await fetch("/api/page",{method:"POST",body:fd,signal:ctrl.signal});
+        const res=await fetch("./api/page",{method:"POST",body:fd,signal:ctrl.signal});
         if(!res.ok)throw Error("原页暂时打不开，请点原 PDF。");
         const blob=await res.blob();
         if(req!==ticket)return;

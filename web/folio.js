@@ -4,7 +4,7 @@ let folioOrigin="upload", folioIndex=0, folioChapter="";
 const chapterTitles={finance:"财务概况",funds:"资金复核",reliability:"报表可靠性",safety:"资金安全性",risk:"风险线索"};
 
 function makeReport(file,data){
-  return {...data,sourceFile:file,name:data.name||file.name,url:file.publicSF?"/reports/sf":URL.createObjectURL(file),
+  return {...data,sourceFile:file,name:data.name||file.name,url:file.publicSF?"./reports/sf":URL.createObjectURL(file),
     marks:new Map(),notes:new Map(),filter:"",scope:"全部范围"};
 }
 

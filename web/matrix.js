@@ -117,7 +117,7 @@ async function supplementProof(r,trial=null){
     if(!data||data.statement!==r.fingerprint)throw Error("附注与这份报表的来源不匹配。");
     task.update(1,"核对附注的金额单位、范围和两期列头。");
     if(data.note===r.fingerprint){book=r;}else{
-    const origin="/reports/note";
+    const origin="./reports/note";
 
     const pdf=await fetch(origin);
     if(!pdf.ok)throw Error("附注页暂时无法打开。");

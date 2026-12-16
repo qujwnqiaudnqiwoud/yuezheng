@@ -38,7 +38,7 @@ async function loadTrendFiles(files){
 }
 function addReport(r){
   if(!trendFiles.some(x=>x.fingerprint===r.fingerprint)){
-    trendFiles.push({...r,url:r.sourceFile.publicSF?"/reports/sf":URL.createObjectURL(r.sourceFile),confirmed:false});
+    trendFiles.push({...r,url:r.sourceFile.publicSF?"./reports/sf":URL.createObjectURL(r.sourceFile),confirmed:false});
   }
   trendTab=0;trendAnchor=0;activeYear=null;
   if(view==="trend")renderTrend();
@@ -211,7 +211,7 @@ function viewPoint(row,key){
     const full=button("整页 "+point.page+" ↗","textbtn",()=>page(point,name+" · 第 "+point.page+" 页",true));
     header.append(label,amount,full);
     img.alt=name+" 第 "+point.page+" 页，"+key+"，"+side+" "+cash(point.value)+" 元";
-    const source="/series/"+point.doc+"/"+point.year+"/"+encodeURIComponent(key);
+    const source="./series/"+point.doc+"/"+point.year+"/"+encodeURIComponent(key);
     img.onerror=()=>img.replaceWith(node("p","无法准确标记位置，请打开整页核对。","viewnote"));
     img.src=source;
     figure.append(header,img);
