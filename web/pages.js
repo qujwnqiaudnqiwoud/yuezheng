@@ -187,13 +187,26 @@ function pageForm(r,page){
 }
 const originalSlots=[Promise.resolve(),Promise.resolve()];
 let originalCursor=0;
+// Coordinates travel with the image so proxy header filtering cannot hide the highlight.
+async function unpackPage(resp){
+  if(!resp.ok||!resp.headers.get("Content-Type")?.startsWith("application/octet-stream"))return resp;
+  const packet=new Uint8Array(await resp.arrayBuffer());
+  const n=packet.indexOf(10);
+  if(n<1||n>256||packet.length<n+13)throw Error("原页数据不完整，请重试。");
+  const mark=JSON.parse(new TextDecoder().decode(packet.subarray(0,n)));
+  const valid=Array.isArray(mark)&&mark.length===4&&mark.every(v=>Number.isFinite(v)&&v>=0&&v<=1)
+    &&mark[0]<mark[2]&&mark[1]<mark[3];
+  return new Response(packet.subarray(n+1),{headers:{"Content-Type":"image/webp",
+    "X-Amount-Box":JSON.stringify(valid?mark:null)}});
+}
 function loadOriginal(form,signal){
+  form.set("previewFormat","box-webp-v1");
   const n=originalCursor++%originalSlots.length;
   const run=originalSlots[n].then(async()=>{
     for(let attempt=0;attempt<4;attempt++){
       signal.throwIfAborted();
       const resp=await fetch("./api/page",{method:"POST",body:form});
-      if(resp.status!==429||attempt===3)return resp;
+      if(resp.status!==429||attempt===3)return unpackPage(resp);
       await new Promise(done=>setTimeout(done,250*(attempt+1)));
     }
   });
