@@ -105,6 +105,10 @@ def register(app, enrich, worker_file="uploads.py"):
                                     input=query+b"\n"+data,capture_output=True,timeout=12)
                 if proc.returncode:return jsonify(error="原页无法预览，请在新窗口打开 PDF。"),422
                 mark,content=proc.stdout.split(b"\n",1)
+                # Some hosting proxies remove custom headers. Keep the page and its
+                # normalized box together for clients requesting the binary envelope.
+                if request.form.get("previewFormat")=="box-webp-v1":
+                    return Response(proc.stdout,mimetype="application/octet-stream")
                 return Response(content,mimetype="image/webp",headers={"X-Amount-Box":mark.decode("ascii")})
             except subprocess.TimeoutExpired:
                 return jsonify(error="原页读取超时，请在新窗口打开 PDF。"),422
