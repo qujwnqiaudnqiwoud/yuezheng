@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f0"><title>阅证 · 资金复核工作台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="screen.css"><link rel="stylesheet" href="four.css"><link rel="stylesheet" href="matrix.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="manual.css"><link rel="stylesheet" href="review.css"><link rel="stylesheet" href="reader.css">
+<script src="pages.js" defer></script><script src="manual.js" defer></script>
+<script src="amounts.js" defer></script><script src="matrix.js" defer></script>
+<script src="folio.js" defer></script><script src="workbook.js" defer></script>
+<script src="memo.js" defer></script><script src="review.js" defer></script>
+<script src="records.js" defer></script><script src="study.js" defer></script><script src="app.js" defer></script><script src="trend.js" defer></script><link rel="stylesheet" href="study.css"><script src="scope.js" defer></script><link rel="stylesheet" href="scope.css"><link rel="stylesheet" href="journey.css"><script src="journey.js" defer></script><script src="hosted.js" defer></script></head>
+<body><div class="wrap">
+<header><button id="menu" class="icon" aria-controls="sidebar" aria-expanded="false" aria-label="功能菜单">☰</button><button class="brand plain" id="home"><i class="mark" aria-hidden="true"></i>阅证</button><span class="brandnote">资金复核工作台</span><nav><button hidden id="resumeCheck" class="textbtn">继续复核 →</button><button id="feedback" class="icon" aria-label="提交建议" title="提交建议" hidden>✉</button><button id="api" class="apibtn"><i></i><span>模型设置</span></button></nav></header>
+<div role="status" hidden id="notice"></div><div class="layout"><aside id="sidebar" hidden aria-label="功能菜单"><div class="sidehead">复核工具<button id="sideClose" class="close" aria-label="收起目录">×</button></div><button id="sideUpload" class="sidelink">上传年报 PDF</button><button id="sideFolio" class="sidelink" data-view="summary" hidden>年报分析总览</button><button id="trendShortcut" class="sidelink">多年趋势</button><button id="moreChecks" hidden class="sidelink">复核清单</button><div id="views"></div><button class="sidelink" id="revisionLink">年报更正对照</button><button id="sources" class="sidelink">公开年报</button></aside><button id="shade" aria-label="关闭目录" hidden></button><main id="main"><p id="error" role="alert" class="error" hidden></p>
+<section hidden id="journey" aria-label="年报复核流程"></section>
+<section id="memorial" tabindex="-1" hidden aria-label="年报分析总览"></section>
+<section id="cover">
+<div class="casehero">
+<div class="intro"><div class="eyeline"><b></b> 年度报告 <em>/</em> 资金复核</div>
+<h1>年报里的钱，<br><span>对得上吗<span class="q">？</span></span></h1>
+<p class="lead">先看金额取自哪张表，再核对现金增减。<br>查清差异后，导出一份复核单。</p>
+<div class="uploadzone" id="uploadzone"><button class="primary" id="upload">上传年报 PDF <span>↗</span></button><span class="drop-copy"><button type="button" id="samples" class="textbtn">查看公开年报 ↗</button><small>可拖入 PDF · 每份 ≤ 40 MB</small></span></div><button class="textbtn" id="start"><i aria-hidden="true">阅</i><span>用顺丰完整年报开始复核</span><svg viewBox="0 0 80 24" width="70" aria-hidden="true"><path d="M2 15 Q35 5 75 11 M62 4L76 11L63 18" /></svg></button>
+</div>
+<button class="scene" id="folio" aria-label="用顺丰控股 2024 年报全文开始复核">
+<span class="sheet backsheet"></span><span class="sheet mid"></span>
+<span class="folder"><span class="tab">年报</span><span class="spine"></span><span class="coverlabel"><small>顺丰控股股份有限公司</small><strong>年度报告<br>合并与公司</strong><span class="labelrule"></span><span class="fileno">002352 <i>/</i> 2024.12.31</span></span><span class="seal">全文 250 页</span><span class="clip"></span></span>
+</button>
+</div>
+</section>
+<input id="fileInput" type="file" accept="application/pdf,.pdf" hidden><section id="uploaded" hidden><div class="deskbar"><button id="fileBack" class="textbtn">← 返回首页</button><button class="textbtn launch-actions" id="openTasks">复核清单 ↗</button><button hidden class="primary" id="advanceTools"></button></div><h1 id="fileTitle" class="deskTitle"></h1><div id="fileProgress"></div><div id="fileBody"></div></section>
+
+<section id="revision" hidden>
+ <div class="deskbar"><button id="revBack" class="textbtn">← 返回首页</button><span>688287　/　2022 年度</span></div>
+ <div id="revPanel"></div>
+</section>
+<section id="trendPanel" hidden>
+  <div class="deskbar"><button id="trendBack" class="textbtn">← 返回</button><div id="trendFolio"></div></div>
+  <div class="trend-title"><h1 class="deskTitle">多年趋势</h1><button class="primary" id="trendAdd">添加历年年报</button></div>
+  <input hidden type="file" multiple accept=".pdf,application/pdf" id="trendFiles">
+  <div id="trendProgress"></div>
+  <div id="trendContent"></div>
+</section></main></div></div><dialog id="modal" aria-labelledby="modalTitle"><div class="modalhead"><button id="dialogBack" class="textbtn" hidden>← 返回</button><span class="eyeline"><b></b> 阅证工作台</span><button id="paperNext" hidden class="primary" type="button"></button><button id="close" class="close" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog></body></html>
