@@ -1,0 +1,15 @@
+blinker==1.9.0
+click==8.5.1
+et-xmlfile==2.0.0
+flask==3.1.3
+itsdangerous==2.2.0
+jinja2==3.1.6
+markupsafe==3.0.4
+openpyxl==3.1.5
+pillow==12.2.0
+pocketflow==0.0.3
+pypdfium2==5.10.1
+waitress==3.0.2
+werkzeug==3.1.9
+streamlit==1.68.0
+a2wsgi==1.10.11
