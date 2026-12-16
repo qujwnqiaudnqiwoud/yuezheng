@@ -1,0 +1,14 @@
+{
+  "four": {
+    "file": "08_宁德时代2024审计报告.pdf",
+    "date": "2025-03-15",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-03-15/1222806936.PDF",
+    "sha256": "cbba1b59227b2581266480ac1ad064838f8120e44a041ba8e7067229ab306ec0"
+  },
+  "annual": {
+    "file": "09_宁德时代2024年报.pdf",
+    "date": "2025-03-15",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-03-15/1222806982.PDF",
+    "sha256": "b4f1713d7b821eb076c102711d177fe942ccc2bc8dd171ae5d7a95799a65b0ad"
+  }
+}

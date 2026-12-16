@@ -1,0 +1,28 @@
+{
+  "full": {
+    "file": "17_顺丰控股2024年报.pdf",
+    "date": "2025-03-29",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-03-29/1222943385.PDF",
+    "sha256": "e17ec642bafcdade70524523a6fdda031d75accf57c034d96a3595933645025d"
+  },
+  "pages": [
+    133,
+    134
+  ],
+  "short": {
+    "file": "17_顺丰控股2024年报_原件第133-134页节选.pdf",
+    "sha256": "f4d845a00f2c08f8c4cd036df8bbc0bf4b0fd7277fc8662bd0eaefc685980edc",
+    "createdLocal": "20261212201237"
+  },
+  "note": {
+    "pages": [
+      138,
+      209
+    ],
+    "short": {
+      "file": "18_顺丰控股2024年报_附注第138及209页节选.pdf",
+      "createdLocal": "20261212202853",
+      "sha256": "64bc757087bb43f11ba807736cf30f469c9a0de65f410d74193afc029e828243"
+    }
+  }
+}

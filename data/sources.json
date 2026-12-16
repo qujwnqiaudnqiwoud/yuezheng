@@ -1,0 +1,20 @@
+{
+  "original": {
+    "file": "01_原版年报.pdf",
+    "date": "2023-04-26",
+    "url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216596830.PDF",
+    "sha256": "ddd6e7e8337633c4215ac7e5751ee6a897a876146faa8a3341618240179df316"
+  },
+  "notice": {
+    "file": "02_更正公告.pdf",
+    "date": "2024-07-03",
+    "url": "https://static.cninfo.com.cn/finalpage/2024-07-03/1220522110.PDF",
+    "sha256": "8214e5787e89cc2b625a00908e3505395a1c8de5f991a59eabb8a31f6a051dab"
+  },
+  "corrected": {
+    "file": "03_更正后年报.pdf",
+    "date": "2024-07-03",
+    "url": "https://static.cninfo.com.cn/finalpage/2024-07-03/1220522108.PDF",
+    "sha256": "ef8201b6df9255ec3818abf6c4f324b7afbe85e653379e1cfdecfeb307cd43a3"
+  }
+}
