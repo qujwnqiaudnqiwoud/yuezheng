@@ -122,6 +122,16 @@ function taskProgress(host,title,labels){
     finish(message,warn=false){update(labels.length-1,message,warn?"warn":"done");}
   };
 }
+// A byte-identical public annual report can be read without sending 34 MB again.
+async function knownReport(file) {
+  if(file.publicSF)return true;
+  if(file.size!==34155294 || !globalThis.crypto?.subtle)return false;
+  try {
+    const digest=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+    const hex=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+    return hex==="e17ec642bafcdade70524523a6fdda031d75accf57c034d96a3595933645025d";
+  } catch {return false;}
+}
 async function readReport(file,host,title,pace=false){
   const task=taskProgress(host,title,["接收文件","打开 PDF","逐页识别","汇总金额","整理复核依据"]);
   // 只安排真实进度事件的展示时间，读取流和报错不排队。批量上传不逐份等待。
@@ -139,7 +149,12 @@ async function readReport(file,host,title,pace=false){
     else paint();
   }
   try{
-    const data=new FormData();if(file.publicSF)data.append("publicId","sf");else data.append("file",file);
+    const data=new FormData();
+    const known=await knownReport(file);
+    if(known){
+      data.append("publicId","sf");
+      task.update(0,file.publicSF?"正在读取公开年报全文。":"已核实与公开年报完全一致，无需重复上传。");
+    } else data.append("file",file);
     const response=await fetch("./api/upload",{method:"POST",headers:{Accept:"application/x-ndjson"},body:data});
     if(!response.ok)throw Error((await response.json().catch(()=>({}))).error||"上传失败，请重试。");
     const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();

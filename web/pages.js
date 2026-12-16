@@ -180,7 +180,7 @@ function toast(message){
 // 同一浏览器最多同时渲染两张原页。已发出的请求需等服务释放名额，失效结果丢弃。
 function pageForm(r,page){
   const data=new FormData();
-  if(r.sourceFile.publicSF)data.append("publicDigest",r.fingerprint);
+  if(r.publicFull)data.append("publicDigest",r.fingerprint);
   else data.append("file",r.sourceFile);
   data.append("page",page);
   return data;

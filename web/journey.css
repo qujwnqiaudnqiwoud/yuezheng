@@ -372,3 +372,7 @@
  .jr-body:not(.jr-playing) .jr-calc-head{position:static;justify-content:flex-end}
  .jr-body:not(.jr-playing) .jr-play{font-size:12px;padding:2px 7px}
 }
+
+/* Reserve clearance for the Community Cloud control at the lower right. */
+@media (min-width:781px){.jr-foot{padding-right:clamp(20px,2.8vw,52px)}}
+@media (max-width:780px){.jr-foot{padding-bottom:38px}}
